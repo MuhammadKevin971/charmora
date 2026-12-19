@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf8f5">
+    <meta name="description" content="Racik charm personal pilihanmu di Charmora Charm Studio.">
+    <title>Custom — Charmora Charm Studio</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="site.js" defer></script>
+    <script src="cart.js?v=2" defer></script>
+    <script src="custom.js?v=2" defer></script>
+  </head>
+  <body>
+    <div class="announcement"><span class="announcement-star" aria-hidden="true">✳</span> Dirangkai dengan hati, dibuat khusus untuk ceritamu <span class="announcement-star" aria-hidden="true">✳</span></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Charmora, ke beranda">charmora<span class="brand-mark" aria-hidden="true">✿</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="custom.html" aria-current="page">Custom</a><a href="index.html#cara-kerja">Cara kerja</a>
+      </nav>
+      <button class="header-cta cart-open-button" id="open-cart" type="button" aria-label="Lihat keranjang, 0 item">Lihat keranjang <span class="cart-count" id="cart-count">0</span></button>
+    </header>
+    <main>
+      <section class="custom-page-intro section-wrap">
+        <p class="eyebrow">YOUR CHARM, YOUR RULES</p>
+        <h1>Selamat datang di<br><span>Charm Studio.</span></h1>
+        <p>Mulai dari jenis charm sampai manik favorit, pilih detail yang paling terasa seperti kamu.</p>
+      </section>
+      <section class="customizer-section customizer-page-section section-wrap" id="customizer">
+        <div class="customizer-intro">
+          <p class="eyebrow">Dibuat khusus untukmu</p>
+          <h2>Racik sesuatu<br>yang <span>kamu banget.</span></h2>
+          <p>Pilih kombinasi favoritmu dan lihat harga yang menyesuaikan dengan racikanmu. Harga maksimal Rp 40.000.</p>
+          <div class="customizer-note"><span aria-hidden="true">✦</span> Handmade, personal, bukan massal.</div>
+          <a class="text-link custom-back-link" href="shop.html">Lihat koleksi Shop <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="customizer-card">
+          <div class="customizer-card-heading"><div><span class="card-kicker">CHARM STUDIO</span><h3>Customize your charm</h3></div><span class="studio-icon" aria-hidden="true">✿</span></div>
+          <div class="customizer-content">
+            <div class="preview-panel" aria-label="Pratinjau kombinasi charm">
+              <span class="preview-label">LIVE PREVIEW</span>
+              <div class="charm-preview" id="charm-preview" style="--cord-color:#d994b6;--frame-color:#81509c">
+                <span class="preview-ring"></span><span class="preview-cord"></span>
+                <span class="preview-bead bead-one"></span><span class="preview-bead bead-two"></span>
+                <span class="preview-pendant" id="preview-pendant">♡</span>
+                <span class="preview-photo"><span>little<br>moments</span></span><span class="preview-dangle">✿</span>
+              </div>
+              <span class="preview-caption" id="preview-caption">A little piece of you</span>
+            </div>
+            <div class="choice-panel">
+              <fieldset class="choice-group">
+                <legend><span>00</span> Pilih jenis charm</legend>
+                <div class="type-list">
+                  <button class="type-choice is-selected" type="button" data-choice-group="type" data-value="Photostrip Keychain" aria-pressed="true"><span aria-hidden="true">▤</span> Photostrip</button>
+                  <button class="type-choice" type="button" data-choice-group="type" data-value="Bag Charm" aria-pressed="false"><span aria-hidden="true">✿</span> Bag charm</button>
+                </div>
+              </fieldset>
+              <fieldset class="choice-group">
+                <legend><span>01</span> Pilih warna tali</legend>
+                <div class="swatch-list">
+                  <button class="swatch is-selected" type="button" data-choice-group="strap" data-value="Rose" data-color="#d994b6" aria-label="Tali warna rose" aria-pressed="true" style="--swatch:#d994b6"></button>
+                  <button class="swatch" type="button" data-choice-group="strap" data-value="Lilac" data-color="#a98ac7" aria-label="Tali warna lilac" aria-pressed="false" style="--swatch:#a98ac7"></button>
+                  <button class="swatch" type="button" data-choice-group="strap" data-value="Sky blue" data-color="#88bfda" aria-label="Tali warna sky blue" aria-pressed="false" style="--swatch:#88bfda"></button>
+                  <button class="swatch" type="button" data-choice-group="strap" data-value="Sage" data-color="#a9c5a5" aria-label="Tali warna sage" aria-pressed="false" style="--swatch:#a9c5a5"></button>
+                  <button class="swatch" type="button" data-choice-group="strap" data-value="Butter" data-color="#f0d17d" aria-label="Tali warna butter" aria-pressed="false" style="--swatch:#f0d17d"></button>
+                  <button class="swatch" type="button" data-choice-group="strap" data-value="Charcoal" data-color="#343236" aria-label="Tali warna charcoal" aria-pressed="false" style="--swatch:#343236"></button>
+                </div>
+              </fieldset>
+              <fieldset class="choice-group frame-choice-group">
+                <legend><span>02</span> Pilih warna frame</legend>
+                <div class="swatch-list frame-swatches">
+                  <button class="swatch is-selected" type="button" data-choice-group="frame" data-value="Lilac" data-color="#81509c" aria-label="Frame warna lilac" aria-pressed="true" style="--swatch:#81509c"></button>
+                  <button class="swatch" type="button" data-choice-group="frame" data-value="Putih" data-color="#fffdfb" aria-label="Frame warna putih" aria-pressed="false" style="--swatch:#fffdfb"></button>
+                  <button class="swatch" type="button" data-choice-group="frame" data-value="Hitam" data-color="#343236" aria-label="Frame warna hitam" aria-pressed="false" style="--swatch:#343236"></button>
+                  <button class="swatch" type="button" data-choice-group="frame" data-value="Pink" data-color="#e6a3c2" aria-label="Frame warna pink" aria-pressed="false" style="--swatch:#e6a3c2"></button>
+                  <button class="swatch" type="button" data-choice-group="frame" data-value="Biru" data-color="#88bfda" aria-label="Frame warna biru" aria-pressed="false" style="--swatch:#88bfda"></button>
+                </div>
+              </fieldset>
+              <fieldset class="choice-group frame-choice-group">
+                <legend><span>03</span> Pilih bentuk frame</legend>
+                <div class="shape-list">
+                  <button class="shape-choice is-selected" type="button" data-choice-group="shape" data-value="Strip" aria-label="Frame strip" aria-pressed="true"><span class="shape-strip"></span></button>
+                  <button class="shape-choice" type="button" data-choice-group="shape" data-value="Kotak" aria-label="Frame kotak" aria-pressed="false"><span class="shape-square"></span></button>
+                  <button class="shape-choice" type="button" data-choice-group="shape" data-value="Hati" aria-label="Frame hati" aria-pressed="false"><span>♡</span></button>
+                  <button class="shape-choice" type="button" data-choice-group="shape" data-value="Bintang" aria-label="Frame bintang" aria-pressed="false"><span>☆</span></button>
+                </div>
+              </fieldset>
+              <fieldset class="choice-group">
+                <legend><span>04</span> Pilih manik favoritmu</legend>
+                <div class="bead-list">
+                  <button class="bead-choice is-selected" type="button" data-choice-group="bead" data-value="Pita" data-icon="🎀" aria-label="Manik pita" aria-pressed="true">🎀</button>
+                  <button class="bead-choice" type="button" data-choice-group="bead" data-value="Bunga" data-icon="🌸" aria-label="Manik bunga" aria-pressed="false">🌸</button>
+                  <button class="bead-choice" type="button" data-choice-group="bead" data-value="Bintang" data-icon="⭐" aria-label="Manik bintang" aria-pressed="false">⭐</button>
+                  <button class="bead-choice" type="button" data-choice-group="bead" data-value="Kupu-kupu" data-icon="🦋" aria-label="Manik kupu-kupu" aria-pressed="false">🦋</button>
+                  <button class="bead-choice" type="button" data-choice-group="bead" data-value="Hati" data-icon="💗" aria-label="Manik hati" aria-pressed="false">💗</button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+          <p class="customizer-price" aria-live="polite">Harga racikan <strong id="customizer-price">Rp 30.000</strong></p>
+          <button class="button button-primary create-button" id="create-charm" type="button">Tambahkan ke keranjang <span aria-hidden="true">↗</span></button>
+          <p class="add-feedback" id="add-feedback" aria-live="polite"></p>
+          <p class="studio-disclaimer">Racikanmu akan menjadi panduan saat konfirmasi pesanan.</p>
+        </div>
+      </section>
+      <section class="custom-next-step section-wrap">
+        <span aria-hidden="true">♡</span><p>Sudah tahu mau pilih yang mana?</p><a href="shop.html">Jelajahi pilihan di Shop <span aria-hidden="true">↗</span></a>
+      </section>
+      <dialog class="summary-dialog" id="add-confirm-dialog" aria-labelledby="summary-title">
+        <form method="dialog"><button class="dialog-close" aria-label="Tutup ringkasan">×</button></form>
+        <p class="eyebrow">Ditambahkan ke keranjang</p><h2 id="summary-title">Racikanmu siap dipesan.</h2>
+        <p class="dialog-intro">Detail pilihan charm yang baru ditambahkan:</p>
+        <ul class="summary-list" id="summary-list"></ul>
+        <div class="dialog-actions">
+          <button class="button button-primary" id="view-cart" type="button">Lihat keranjang <span aria-hidden="true">↗</span></button>
+          <form method="dialog"><button class="text-link dialog-done">Lanjut pilih</button></form>
+        </div>
+      </dialog>
+    </main>
+    <footer class="site-footer section-wrap">
+      <a class="brand footer-brand" href="index.html">charmora<span class="brand-mark" aria-hidden="true">✿</span></a>
+      <p>Small charms, big stories. Dirangkai dengan hati.</p>
+      <nav aria-label="Navigasi footer"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="index.html#faq">FAQ</a></nav>
+      <span class="footer-copy">© <span id="current-year">2026</span> Charmora</span>
+    </footer>
+  </body>
+</html>

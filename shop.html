@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf8f5">
+    <meta name="description" content="Jelajahi koleksi photostrip keychain dan bag charm Charmora.">
+    <title>Shop — Charmora</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="site.js" defer></script>
+    <script src="cart.js?v=2" defer></script>
+    <script src="shop.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement"><span class="announcement-star" aria-hidden="true">✳</span> Dirangkai dengan hati, dibuat khusus untuk ceritamu <span class="announcement-star" aria-hidden="true">✳</span></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Charmora, ke beranda">charmora<span class="brand-mark" aria-hidden="true">✿</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="index.html">Home</a><a href="shop.html" aria-current="page">Shop</a><a href="custom.html">Custom</a><a href="index.html#cara-kerja">Cara kerja</a>
+      </nav>
+      <button class="header-cta cart-open-button" id="open-cart" type="button" aria-label="Lihat keranjang, 0 item">Lihat keranjang <span class="cart-count" id="cart-count">0</span></button>
+    </header>
+    <main>
+      <section class="shop-hero section-wrap">
+        <p class="eyebrow">Pilih charm yang bercerita</p>
+        <h1>Koleksi kecil,<br><span>kesan besar.</span></h1>
+        <p>Temukan teman baru untuk tas dan kuncimu. Setiap desain bisa kamu personalisasi di halaman Custom.</p>
+        <a class="button button-primary" href="custom.html">Buat custom sendiri <span aria-hidden="true">↗</span></a>
+        <span class="shop-hero-flower" aria-hidden="true">✿</span>
+      </section>
+      <section class="shop-content section-wrap" aria-labelledby="shop-title">
+        <div class="shop-toolbar">
+          <div><p class="eyebrow">CHARMORA COLLECTION</p><h2 id="shop-title">Pilih favoritmu</h2></div>
+          <div class="shop-filters" role="group" aria-label="Filter koleksi">
+            <button type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" data-filter="photostrip" aria-pressed="false">Photostrip</button>
+            <button type="button" data-filter="bag-charm" aria-pressed="false">Bag charm</button>
+          </div>
+        </div>
+        <div class="shop-grid">
+          <article class="shop-card" data-product="photostrip">
+            <a class="shop-image" href="custom.html?type=Photostrip%20Keychain" aria-label="Personalisasi Photostrip Keychain">
+              <img src="assets/photostrip.jpg" alt="Photostrip keychain dan pilihan gantungan warna-warni">
+              <span class="shop-image-label">PERSONALIZE IT</span>
+            </a>
+            <div class="shop-card-info"><div><p class="card-kicker">Simpan momenmu</p><h3>Photostrip Keychain</h3></div><span class="collection-number">01</span></div>
+            <p>Kenangan favorit dalam bentuk gantungan yang bisa kamu bawa ke mana saja.</p>
+            <a class="shop-card-link" href="custom.html?type=Photostrip%20Keychain">Pilih detail <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="shop-card" data-product="bag-charm">
+            <a class="shop-image" href="custom.html?type=Bag%20Charm" aria-label="Personalisasi Custom Bag Charm">
+              <img src="assets/bag-charm.jpg" alt="Bag charm handmade dengan tali dan manik-manik pastel">
+              <span class="shop-image-label">MADE FOR YOU</span>
+            </a>
+            <div class="shop-card-info"><div><p class="card-kicker">Bikin tasmu lebih kamu</p><h3>Custom Bag Charm</h3></div><span class="collection-number">02</span></div>
+            <p>Padu-padankan warna tali dan manik untuk aksen tas yang terasa personal.</p>
+            <a class="shop-card-link" href="custom.html?type=Bag%20Charm">Pilih detail <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+      <section class="shop-note section-wrap">
+        <span aria-hidden="true">✦</span><p>Semua desain bisa disesuaikan. Belum menemukan kombinasi yang pas? <a href="custom.html">Racik charm-mu sendiri.</a></p>
+      </section>
+    </main>
+    <footer class="site-footer section-wrap">
+      <a class="brand footer-brand" href="index.html">charmora<span class="brand-mark" aria-hidden="true">✿</span></a>
+      <p>Small charms, big stories. Dirangkai dengan hati.</p>
+      <nav aria-label="Navigasi footer"><a href="index.html">Home</a><a href="custom.html">Custom</a><a href="index.html#faq">FAQ</a></nav>
+      <span class="footer-copy">© <span id="current-year">2026</span> Charmora</span>
+    </footer>
+  </body>
+</html>
