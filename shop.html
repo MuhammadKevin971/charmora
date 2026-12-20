@@ -6,9 +6,10 @@
     <meta name="theme-color" content="#fbf8f5">
     <meta name="description" content="Jelajahi koleksi photostrip keychain dan bag charm Charmora.">
     <title>Shop — Charmora</title>
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script src="auth.js" defer></script>
     <script src="site.js" defer></script>
-    <script src="cart.js?v=2" defer></script>
+    <script src="cart.js?v=3" defer></script>
     <script src="shop.js" defer></script>
   </head>
   <body>
@@ -17,7 +18,7 @@
       <a class="brand" href="index.html" aria-label="Charmora, ke beranda">charmora<span class="brand-mark" aria-hidden="true">✿</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
       <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
-        <a href="index.html">Home</a><a href="shop.html" aria-current="page">Shop</a><a href="custom.html">Custom</a><a href="index.html#cara-kerja">Cara kerja</a>
+        <a href="index.html">Home</a><a href="shop.html" aria-current="page">Shop</a><a href="custom.html">Custom</a><a href="index.html#cara-kerja">Cara kerja</a><a id="account-link" href="login.html">Login</a>
       </nav>
       <button class="header-cta cart-open-button" id="open-cart" type="button" aria-label="Lihat keranjang, 0 item">Lihat keranjang <span class="cart-count" id="cart-count">0</span></button>
     </header>

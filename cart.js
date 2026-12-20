@@ -1,4 +1,5 @@
 const cartKey = "charmora-cart-v1";
+const orderKey = "charmora-orders-v1";
 const cartDialog = document.createElement("dialog");
 cartDialog.className = "cart-dialog";
 cartDialog.id = "cart-dialog";
@@ -257,6 +258,16 @@ function showCartView() {
 
 function startCheckout() {
   if (cartCount() === 0) return;
+  const user = window.charmoraAuth.currentUser();
+  if (!user || user.role !== "customer") {
+    if (user?.role === "admin") {
+      cartStatus.textContent = "Checkout hanya tersedia untuk akun pelanggan. Keluar dari akun admin lalu masuk sebagai pelanggan.";
+      return;
+    }
+    const page = `${window.location.pathname.split("/").pop()}?checkout=1`;
+    window.location.href = `login.html?next=${encodeURIComponent(page)}`;
+    return;
+  }
   currentOrderCode = makeOrderCode();
   cartDialog.querySelector('input[name="payment-method"][value="qris"]').checked = true;
   cartDialog.querySelector("#cart-eyebrow").textContent = "SELANGKAH LAGI";
@@ -273,9 +284,55 @@ function startCheckout() {
 function completeOrder(method) {
   const previousCart = cart;
   const orderAmount = cartTotal();
+  const user = window.charmoraAuth.currentUser();
+  if (!user || user.role !== "customer") {
+    checkoutFeedback.textContent = "Masuk dengan akun pelanggan untuk membuat pesanan.";
+    return;
+  }
+
+  let previousOrders;
+  try {
+    previousOrders = JSON.parse(localStorage.getItem(orderKey) || "[]");
+    if (!Array.isArray(previousOrders)) throw new TypeError("Format pesanan tidak valid.");
+  } catch (error) {
+    console.error("Pesanan Charmora gagal dimuat.", error);
+    checkoutFeedback.textContent = "Pesanan tidak dapat disimpan karena data pesanan browser tidak valid.";
+    return;
+  }
+
+  const now = new Date().toISOString();
+  const order = {
+    id: currentOrderCode,
+    customer: { email: user.email, name: user.name },
+    items: previousCart.map((item) => ({
+      ...item,
+      details: Array.isArray(item.details) ? item.details.map((detail) => ({ ...detail })) : []
+    })),
+    total: orderAmount,
+    paymentMethod: method,
+    status: method === "qris" ? "Diproses" : "Menunggu pembayaran",
+    createdAt: now,
+    updatedAt: now
+  };
+  try {
+    localStorage.setItem(orderKey, JSON.stringify([order, ...previousOrders]));
+  } catch (error) {
+    console.error("Pesanan Charmora gagal disimpan.", error);
+    checkoutFeedback.textContent = "Pesanan belum tersimpan. Periksa penyimpanan browser lalu coba lagi.";
+    return;
+  }
+
   cart = [];
   if (!saveCart()) {
     cart = previousCart;
+    try {
+      localStorage.setItem(orderKey, JSON.stringify(previousOrders));
+    } catch (error) {
+      console.error("Pesanan yang gagal diselesaikan tidak dapat dibatalkan.", error);
+      checkoutFeedback.textContent = "Keranjang gagal diperbarui dan pesanan perlu diperiksa di panel admin.";
+      renderCart();
+      return;
+    }
     renderCart();
     checkoutFeedback.textContent = "Pesanan belum tersimpan. Periksa penyimpanan browser lalu coba lagi.";
     return;
@@ -369,3 +426,10 @@ window.charmoraCart = {
     cartDialog.showModal();
   }
 };
+
+if (new URLSearchParams(window.location.search).get("checkout") === "1") {
+  showCartView();
+  renderCart();
+  cartDialog.showModal();
+  startCheckout();
+}

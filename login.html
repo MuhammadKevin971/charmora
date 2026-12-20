@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf8f5">
+    <meta name="description" content="Masuk ke akun demo Charmora.">
+    <title>Login — Charmora</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script src="auth.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="login.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement"><span class="announcement-star" aria-hidden="true">✳</span> Dirangkai dengan hati, dibuat khusus untuk ceritamu <span class="announcement-star" aria-hidden="true">✳</span></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Charmora, ke beranda">charmora<span class="brand-mark" aria-hidden="true">✿</span></a>
+      <nav class="primary-nav login-nav" aria-label="Navigasi utama"><a href="index.html">Home</a><a href="shop.html">Shop</a></nav>
+    </header>
+    <main class="account-page section-wrap">
+      <section class="account-card" aria-labelledby="login-title">
+        <p class="eyebrow">WELCOME TO CHARMORA</p>
+        <h1 id="login-title">Masuk ke akunmu.</h1>
+        <p class="account-intro">Login sebagai pelanggan untuk membuat pesanan atau sebagai admin untuk mengelolanya.</p>
+        <form class="account-form" id="login-form">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-primary" type="submit">Masuk <span aria-hidden="true">↗</span></button>
+          <p class="account-feedback" id="login-feedback" role="status"></p>
+        </form>
+        <section class="demo-accounts" aria-labelledby="demo-title">
+          <h2 id="demo-title">Akun demo</h2>
+          <div class="demo-account"><strong>Pelanggan</strong><span>pelanggan@charmora.com</span><span>Password: pelanggan123</span></div>
+          <div class="demo-account"><strong>Admin</strong><span>admin@charmora.com</span><span>Password: admin123</span></div>
+          <p>Data akun dan pesanan disimpan di browser ini untuk keperluan demo.</p>
+        </section>
+        <div class="active-session" id="active-session" hidden>
+          <p id="session-message"></p>
+          <a class="button button-secondary" id="continue-link" href="shop.html">Lanjutkan</a>
+          <button class="text-link" id="logout-button" type="button">Keluar dari akun</button>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer section-wrap">
+      <a class="brand footer-brand" href="index.html">charmora<span class="brand-mark" aria-hidden="true">✿</span></a>
+      <p>Small charms, big stories. Dirangkai dengan hati.</p>
+      <span class="footer-copy">© <span id="current-year">2026</span> Charmora</span>
+    </footer>
+  </body>
+</html>

@@ -18,3 +18,10 @@ if (menuToggle && primaryNav) {
 
 const currentYear = document.querySelector("#current-year");
 if (currentYear) currentYear.textContent = String(new Date().getFullYear());
+
+const accountLink = document.querySelector("#account-link");
+const user = window.charmoraAuth?.currentUser();
+if (accountLink && user) {
+  accountLink.href = user.role === "admin" ? "admin.html" : "login.html";
+  accountLink.textContent = user.role === "admin" ? "Panel admin" : user.name;
+}
